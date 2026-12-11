@@ -5,157 +5,162 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Мои вселенные</title>
 <style>
-  :root{
-    --bg:#12101f; --card:#1e1b33; --text:#f1eefc; --muted:#a9a3c7; --accent:#b69cff;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{
-    background:radial-gradient(circle at 20% 10%,#2a2350 0,var(--bg) 60%) fixed var(--bg);
-    color:var(--text);font-family:system-ui,sans-serif;
-    height:100vh;height:100dvh;overflow:hidden;
-  }
-  .screen{
-    position:fixed;inset:0;overflow-y:auto;padding:70px 20px 100px;
-    display:flex;flex-direction:column;align-items:center;
-    transition:transform .6s ease,opacity .6s ease,visibility .6s;
-  }
-  #home{justify-content:safe center}
-  .left{transform:translateX(-100%);opacity:0;visibility:hidden}
-  .right{transform:translateX(100%);opacity:0;visibility:hidden}
-
-  .avatar{
-    width:min(480px,100%);aspect-ratio:3/2;flex-shrink:0;border-radius:20px;overflow:hidden;
-    background:var(--card);display:grid;place-items:center;color:var(--muted);position:relative;
-  }
-  .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .info{
-    width:min(480px,100%);margin-top:16px;padding:18px 22px;border-radius:16px;
-    background:var(--card);text-align:center;line-height:1.5;
-  }
-  .info p{color:var(--muted)}
-
-  button,.btn{
-    font:inherit;color:var(--text);background:var(--card);cursor:pointer;text-decoration:none;
-    border:1px solid #ffffff22;border-radius:999px;padding:10px 18px;
-  }
-  button:hover,.btn:hover{border-color:var(--accent);color:var(--accent)}
-
-  .to-worlds{position:fixed;right:16px;top:50%;transform:translateY(-50%)}
-  .back{position:fixed;left:16px;top:16px;z-index:2}
-
-  .socials{
-    position:fixed;right:16px;bottom:16px;z-index:10;display:flex;gap:8px;
-    flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 32px);
-  }
-
-  h1{margin-bottom:8px;text-align:center}
-  .sub{color:var(--muted);margin-bottom:28px;text-align:center}
-  .grid{width:min(900px,100%);display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
-  .card{background:var(--card);border-radius:18px;padding:20px;text-align:left;border:1px solid #ffffff14}
-  button.card{border-radius:18px}
-  .card .pic{
-    aspect-ratio:1;border-radius:12px;margin-bottom:12px;background:#ffffff0d center/cover;
-  }
-  .card p{color:var(--muted);font-size:.9rem;margin-top:4px}
-
-  @media (max-width:760px){
-    .to-worlds{top:16px;transform:none}
-  }
-  @media (prefers-reduced-motion:reduce){.screen{transition:none}}
+:root{--bg:#14131c;--card:#201e2c;--card2:#2a2739;--text:#efecf6;--muted:#a49fb8;--accent:#c3a6ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif;overflow:hidden;height:100vh;height:100dvh}
+.screen{position:fixed;inset:0;overflow-y:auto;transition:transform .6s cubic-bezier(.7,0,.2,1),visibility .6s}
+#home{display:flex;padding:32px 24px 100px}
+.profile{margin:auto;display:flex;align-items:center;gap:56px;max-width:980px;width:100%}
+/* картинка: без рамки, фона, тени и скруглений */
+.avatar{flex:1.2;min-width:0;width:100%;max-height:75vh;object-fit:contain}
+.side{flex:1;display:flex;flex-direction:column;gap:16px}
+.box{background:var(--card);border-radius:20px;padding:28px}
+h1{font-size:32px;line-height:1.2;margin-bottom:10px}
+.btn{display:inline-block;background:var(--accent);color:#1a1230;border:0;border-radius:14px;padding:14px 22px;font:600 16px system-ui,sans-serif;cursor:pointer;text-decoration:none;text-align:center}
+.btn:hover{filter:brightness(1.1)}
+#world{transform:translateX(100%);visibility:hidden;padding:0 24px 110px}
+body.in #home{transform:translateX(-100%);visibility:hidden}
+body.in #world{transform:none;visibility:visible}
+.top{position:sticky;top:0;z-index:2;background:var(--bg);padding:16px 0;display:flex;gap:12px;max-width:980px;margin:auto}
+.top a{white-space:nowrap}
+.back{background:var(--card);color:var(--text)}
+#search{flex:1;min-width:0;background:var(--card);border:2px solid transparent;border-radius:14px;color:var(--text);font:inherit;padding:10px 18px;outline:0}
+#search:focus{border-color:var(--accent)}
+main{max-width:980px;margin:12px auto}
+h2{font-size:28px;margin-bottom:6px}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;margin-top:20px}
+.card{background:var(--card);border-radius:18px;padding:20px;color:inherit;text-decoration:none;border:0;font:inherit;text-align:left;cursor:pointer;min-height:170px;display:block;transition:transform .2s,background .2s}
+.card:hover{transform:translateY(-4px);background:var(--card2)}
+.card h3{font-size:19px;margin-bottom:6px}
+.pic{width:100%;aspect-ratio:1;object-fit:contain;margin-bottom:10px;display:block}
+.dl{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:var(--accent);color:#1a1230}
+.dl:hover{background:var(--accent);filter:brightness(1.1)}
+.dl b{font-size:40px;line-height:1.2}
+.tag{display:inline-block;background:var(--card2);color:var(--accent);border-radius:99px;padding:2px 12px;margin:0 6px 6px 0;font-size:13px}
+dialog{margin:auto;background:var(--card);color:var(--text);border:0;border-radius:22px;padding:28px;width:min(520px,calc(100% - 32px));max-height:85vh}
+dialog::backdrop{background:#0009}
+dialog h2{margin-bottom:12px}
+dialog p{margin:10px 0 20px;white-space:pre-line}
+.close{float:right;background:none;border:0;color:var(--muted);font-size:28px;cursor:pointer}
+/* соцсети: всегда в правом нижнем углу */
+.socials{position:fixed;right:20px;bottom:20px;z-index:5;display:flex;gap:10px}
+.socials a{width:48px;height:48px;border-radius:50%;background:var(--card2);color:var(--text);display:grid;place-items:center;text-decoration:none;font-weight:700;font-size:14px}
+.socials a:hover{background:var(--accent);color:#1a1230}
+@media(max-width:700px){.profile{flex-direction:column;gap:24px}.avatar{flex:none;max-height:40vh}.side{flex:none;width:100%}.grid{grid-template-columns:repeat(2,1fr);gap:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 
-<main class="screen" id="home">
-  <div class="avatar">
-    <img src="https://i.ibb.co.com/N2R6gJQh/IMG-7911.jpg" alt="Моя ава" onerror="this.remove()">
+<section class="screen" id="home">
+  <div class="profile">
+    <img class="avatar" id="avatar" src="avatar.png" alt="Мой аватар">
+    <div class="side">
+      <div class="box">
+        <h1>Твоё имя</h1>
+        <p class="muted">Здесь пара слов о себе: кто ты, что любишь и что создаёшь.</p>
+      </div>
+      <a class="btn" href="#/universes">Мои вселенные →</a>
+    </div>
   </div>
-  <div class="info">
-    <h2>Твой ник</h2>
-    <p>Пара слов о себе: чем занимаешься, что любишь, о чём твои миры.</p>
-  </div>
-  <button class="to-worlds" onclick="location.hash='worlds'">Вселенные →</button>
-</main>
-
-<section class="screen right" id="worlds">
-  <button class="back" onclick="location.hash=''">← Профиль</button>
-  <h1>Вселенные</h1>
-  <p class="sub">Выбери, куда отправиться</p>
-  <div class="grid" id="worldList"></div>
 </section>
 
-<section class="screen right" id="world">
-  <button class="back" onclick="location.hash='worlds'">← Вселенные</button>
-  <h1 id="worldName"></h1>
-  <p class="sub" id="worldText"></p>
-  <div class="grid" id="charList"></div>
+<section class="screen" id="world">
+  <div class="top">
+    <a class="btn back" id="back" href="#/">←</a>
+    <input id="search" type="search" placeholder="Поиск по всем вселенным…" aria-label="Поиск">
+  </div>
+  <main id="content"></main>
 </section>
 
 <nav class="socials">
   <!-- замени # на свои ссылки -->
-  <a class="btn" href="#" target="_blank" rel="noopener">Telegram</a>
-  <a class="btn" href="#" target="_blank" rel="noopener">TikTok</a>
-  <a class="btn" href="#" target="_blank" rel="noopener">YouTube</a>
+  <a href="#" target="_blank" rel="noopener" title="Telegram">TG</a>
+  <a href="#" target="_blank" rel="noopener" title="ВКонтакте">VK</a>
+  <a href="#" target="_blank" rel="noopener" title="YouTube">YT</a>
 </nav>
 
+<dialog id="modal"></dialog>
+
 <script>
-// ===== ТВОИ ВСЕЛЕННЫЕ: меняй только этот блок =====
-// image — имя файла картинки рядом с index.html (можно оставить пустым)
-const worlds = [
-  { id:"first", name:"Вселенная 1", text:"Короткое описание мира.", image:"",
+/* ===== ТУТ ТВОЙ КОНТЕНТ =====
+   file  — путь к файлу для скачивания, например "files/world1.pdf"
+   image — картинка персонажа, например "images/hero.png" (можно оставить пустым) */
+const universes = [
+  { id:"first", name:"Первая вселенная", about:"Короткое описание мира.", file:"",
     characters:[
-      { name:"Персонаж А", text:"Кто это и чем интересен.", image:"" },
-      { name:"Персонаж Б", text:"Кто это и чем интересен.", image:"" }
+      { id:"a", name:"Персонаж А", image:"", tags:["маг","герой"], info:"История персонажа, характер, интересные факты.", file:"" },
+      { id:"b", name:"Персонаж Б", image:"", tags:["злодей"], info:"Бывший хранитель древней библиотеки.", file:"" }
     ]},
-  { id:"second", name:"Вселенная 2", text:"Короткое описание мира.", image:"",
+  { id:"second", name:"Вторая вселенная", about:"Ещё один мир.", file:"",
     characters:[
-      { name:"Персонаж В", text:"Кто это и чем интересен.", image:"" }
+      { id:"c", name:"Персонаж В", image:"", tags:["пилот","космос"], info:"Летает между планетами.", file:"" }
     ]}
 ];
-// ===================================================
 
-const $ = id => document.getElementById(id);
+const $ = s => document.querySelector(s);
+const content = $("#content"), modal = $("#modal"), search = $("#search");
+const norm = s => s.toLowerCase().replaceAll("ё","е");
+const tags = c => c.tags.map(t => `<span class="tag">${t}</span>`).join("");
+const pic = c => c.image ? `<img class="pic" src="${c.image}" alt="">` : "";
+const charCard = (u,c,showWorld) => `<a class="card" href="#/u/${u.id}/${c.id}">${pic(c)}<h3>${c.name}</h3>${showWorld?`<p class="muted">${u.name}</p>`:""}${tags(c)}</a>`;
+const uniCard = u => `<a class="card" href="#/u/${u.id}"><h3>${u.name}</h3><p class="muted">${u.about}</p></a>`;
 
-function card(item, tag){
-  const el = document.createElement(tag);
-  el.className = "card";
-  const pic = document.createElement("div");
-  pic.className = "pic";
-  if (item.image) pic.style.backgroundImage = `url("${item.image}")`;
-  const title = document.createElement("h3");
-  title.textContent = item.name;
-  const text = document.createElement("p");
-  text.textContent = item.text;
-  el.append(pic, title, text);
-  return el;
+// кнопка скачивания: если file пустой, скачается пример
+function dlAttrs(file, name){
+  const href = file || "data:text/plain;charset=utf-8," + encodeURIComponent("Пример файла: " + name);
+  return `href="${href}" download="${file ? "" : name + ".txt"}"`;
 }
 
-worlds.forEach(w => {
-  const el = card(w, "button");
-  el.onclick = () => location.hash = "world/" + w.id;
-  $("worldList").append(el);
-});
+function render(){
+  const [ , page, uid, cid] = location.hash.split("/");
+  document.body.classList.toggle("in", !!page);
+  const u = universes.find(x => x.id === uid);
+  const q = norm(search.value.trim());
+  $("#back").href = u ? "#/universes" : "#/";
 
-function show(){
-  const hash = location.hash.slice(1);
-  const world = worlds.find(w => "world/" + w.id === hash);
-  const current = world ? 2 : hash === "worlds" ? 1 : 0;
-
-  if (world){
-    $("worldName").textContent = world.name;
-    $("worldText").textContent = world.text;
-    $("charList").replaceChildren(...world.characters.map(c => card(c, "article")));
-    $("world").scrollTop = 0;
+  if(q){
+    const words = q.split(/\s+/);
+    const hit = text => words.every(w => norm(text).includes(w));
+    const found = universes.flatMap(x => [
+      ...(hit(x.name+" "+x.about) ? [uniCard(x)] : []),
+      ...x.characters.filter(c => hit([c.name,c.info,...c.tags].join(" "))).map(c => charCard(x,c,true))
+    ]);
+    content.innerHTML = `<h2>Поиск</h2>` + (found.length ? `<div class="grid">${found.join("")}</div>` : `<p class="muted">Ничего не нашлось. Попробуй другое слово.</p>`);
+  } else if(u){
+    content.innerHTML = `<h2>${u.name}</h2><p class="muted">${u.about}</p><div class="grid">
+      <a class="card dl" ${dlAttrs(u.file,u.name)}><b>↓</b>Скачать файл вселенной</a>
+      ${u.characters.map(c => charCard(u,c)).join("")}</div>`;
+  } else {
+    content.innerHTML = `<h2>Вселенные</h2><div class="grid">${universes.map(uniCard).join("")}</div>`;
   }
 
-  ["home","worlds","world"].forEach((id, i) => {
-    $(id).classList.toggle("left", i < current);
-    $(id).classList.toggle("right", i > current);
-  });
+  const c = u && u.characters.find(x => x.id === cid);
+  if(c){
+    modal.innerHTML = `<button class="close" aria-label="Закрыть">×</button>${pic(c)}<h2>${c.name}</h2>${tags(c)}<p>${c.info}</p><a class="btn" ${dlAttrs(c.file,c.name)}>↓ Скачать файл</a>`;
+    modal.querySelector(".close").onclick = () => modal.close();
+    if(!modal.open) modal.showModal();
+  } else if(modal.open) modal.close();
 }
 
-addEventListener("hashchange", show);
-show();
+// закрытие окна персонажа: крестик, Esc или клик мимо
+modal.addEventListener("close", () => {
+  const p = location.hash.split("/");
+  if(p[3]) location.hash = q() ? "#/universes" : "#/u/" + p[2];
+});
+modal.addEventListener("click", e => { if(e.target === modal) { const r = modal.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) modal.close(); }});
+const q = () => search.value.trim();
+search.addEventListener("input", render);
+// переход на другую страницу очищает поиск (кроме открытия карточки)
+addEventListener("hashchange", () => { const p = location.hash.split("/"); if(!p[3] && !(p[1]==="universes" && q())) search.value = ""; render(); });
+
+// пока нет своего avatar.png, показываем заглушку
+const avatar = $("#avatar");
+const stub = () => { avatar.onerror = null; avatar.src = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600"><circle cx="300" cy="210" r="110" fill="#c3a6ff"/><path d="M90 560c0-130 94-210 210-210s210 80 210 210z" fill="#c3a6ff"/><text x="300" y="500" font-family="sans-serif" font-size="34" text-anchor="middle" fill="#1a1230">avatar.png</text></svg>'); };
+avatar.onerror = stub;
+if(avatar.complete && !avatar.naturalWidth) stub();
+render();
 </script>
 </body>
 </html>
