@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Берлога вельвет</title>
+<title>Мои вселенные</title>
 <style>
-:root{--bg:#0e130d;--card:#1e2c23;--card2:#27392a;--text:#fff2e2;--muted:#9fb8a4;--accent:#151c13}
+:root{--bg:#14131c;--card:#201e2c;--card2:#2a2739;--text:#efecf6;--muted:#a49fb8;--accent:#c3a6ff}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif;overflow:hidden;height:100vh;height:100dvh}
 .screen{position:fixed;inset:0;overflow-y:auto;transition:transform .6s cubic-bezier(.7,0,.2,1),visibility .6s}
@@ -16,7 +16,7 @@ body{background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif;o
 .side{flex:1;display:flex;flex-direction:column;gap:16px}
 .box{background:var(--card);border-radius:20px;padding:28px}
 h1{font-size:32px;line-height:1.2;margin-bottom:10px}
-.btn{display:inline-block;background:var(--accent);color:#9fb8a4;border:0;border-radius:14px;padding:14px 22px;font:600 16px system-ui,sans-serif;cursor:pointer;text-decoration:none;text-align:center}
+.btn{display:inline-block;background:var(--accent);color:#1a1230;border:0;border-radius:14px;padding:14px 22px;font:600 16px system-ui,sans-serif;cursor:pointer;text-decoration:none;text-align:center}
 .btn:hover{filter:brightness(1.1)}
 #world{transform:translateX(100%);visibility:hidden;padding:0 24px 110px}
 body.in #home{transform:translateX(-100%);visibility:hidden}
@@ -55,13 +55,13 @@ dialog p{margin:10px 0 20px;white-space:pre-line}
 
 <section class="screen" id="home">
   <div class="profile">
-    <img class="avatar" id="avatar" src="https://i.ibb.co.com/N2R6gJQh/IMG-7911.jpg" alt="Тут типа красивая картинка">
+    <img class="avatar" id="avatar" src="avatar.png" alt="Мой аватар">
     <div class="side">
       <div class="box">
-        <h1>Однажды вельвет сказала:</h1>
-        <p class="muted">Тут можно скачать карточки ботов и лорбуки</p>
+        <h1>Твоё имя</h1>
+        <p class="muted">Здесь пара слов о себе: кто ты, что любишь и что создаёшь.</p>
       </div>
-      <a class="btn" href="#/universes">Серии →</a>
+      <a class="btn" href="#/universes">Мои вселенные →</a>
     </div>
   </div>
 </section>
@@ -76,9 +76,9 @@ dialog p{margin:10px 0 20px;white-space:pre-line}
 
 <nav class="socials">
   <!-- замени # на свои ссылки -->
-  <a href="https://t.me/vvelvetvoid" target="_blank" rel="noopener" title="Telegram">Tg</a>
-  <a href="https://tiktok.com/@iitsvvoid" target="_blank" rel="noopener" title="TikTok">Tt</a>
-  <a href="https://boosty.to/vvelvetvoid/donate" target="_blank" rel="noopener" title="Boosty">Bs</a>
+  <a href="#" target="_blank" rel="noopener" title="Telegram">TG</a>
+  <a href="#" target="_blank" rel="noopener" title="ВКонтакте">VK</a>
+  <a href="#" target="_blank" rel="noopener" title="YouTube">YT</a>
 </nav>
 
 <dialog id="modal"></dialog>
@@ -88,7 +88,7 @@ dialog p{margin:10px 0 20px;white-space:pre-line}
    file  — путь к файлу для скачивания, например "files/world1.pdf"
    image — картинка персонажа, например "images/hero.png" (можно оставить пустым) */
 const universes = [
-  { id:"first", name:"The Helion University", about:"Короткое описание мира.", file:"https://drive.google.com/file/d/17bFSmlF6CjBlslNaJlZyttFTJ3Zh_d5Y/view?usp=drivesdk",
+  { id:"first", name:"Первая вселенная", about:"Короткое описание мира.", file:"",
     characters:[
       { id:"a", name:"Персонаж А", image:"", tags:["маг","герой"], info:"История персонажа, характер, интересные факты.", file:"" },
       { id:"b", name:"Персонаж Б", image:"", tags:["злодей"], info:"Бывший хранитель древней библиотеки.", file:"" }
