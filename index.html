@@ -1,2 +1,162 @@
-<meta charset="UTF-8">
-<h1>Привет!</h1>
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мои вселенные</title>
+<style>
+  :root{
+    --bg:#12101f; --card:#1e1b33; --text:#f1eefc; --muted:#a9a3c7; --accent:#b69cff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:radial-gradient(circle at 20% 10%,#2a2350 0,var(--bg) 60%) fixed var(--bg);
+    color:var(--text);font-family:system-ui,sans-serif;
+    height:100vh;height:100dvh;overflow:hidden;
+  }
+  .screen{
+    position:fixed;inset:0;overflow-y:auto;padding:70px 20px 100px;
+    display:flex;flex-direction:column;align-items:center;
+    transition:transform .6s ease,opacity .6s ease,visibility .6s;
+  }
+  #home{justify-content:safe center}
+  .left{transform:translateX(-100%);opacity:0;visibility:hidden}
+  .right{transform:translateX(100%);opacity:0;visibility:hidden}
+
+  .avatar{
+    width:min(480px,100%);aspect-ratio:3/2;flex-shrink:0;border-radius:20px;overflow:hidden;
+    background:var(--card);display:grid;place-items:center;color:var(--muted);position:relative;
+  }
+  .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .info{
+    width:min(480px,100%);margin-top:16px;padding:18px 22px;border-radius:16px;
+    background:var(--card);text-align:center;line-height:1.5;
+  }
+  .info p{color:var(--muted)}
+
+  button,.btn{
+    font:inherit;color:var(--text);background:var(--card);cursor:pointer;text-decoration:none;
+    border:1px solid #ffffff22;border-radius:999px;padding:10px 18px;
+  }
+  button:hover,.btn:hover{border-color:var(--accent);color:var(--accent)}
+
+  .to-worlds{position:fixed;right:16px;top:50%;transform:translateY(-50%)}
+  .back{position:fixed;left:16px;top:16px;z-index:2}
+
+  .socials{
+    position:fixed;right:16px;bottom:16px;z-index:10;display:flex;gap:8px;
+    flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 32px);
+  }
+
+  h1{margin-bottom:8px;text-align:center}
+  .sub{color:var(--muted);margin-bottom:28px;text-align:center}
+  .grid{width:min(900px,100%);display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+  .card{background:var(--card);border-radius:18px;padding:20px;text-align:left;border:1px solid #ffffff14}
+  button.card{border-radius:18px}
+  .card .pic{
+    aspect-ratio:1;border-radius:12px;margin-bottom:12px;background:#ffffff0d center/cover;
+  }
+  .card p{color:var(--muted);font-size:.9rem;margin-top:4px}
+
+  @media (max-width:760px){
+    .to-worlds{top:16px;transform:none}
+  }
+  @media (prefers-reduced-motion:reduce){.screen{transition:none}}
+</style>
+</head>
+<body>
+
+<main class="screen" id="home">
+  <div class="avatar">
+    <span>Здесь будет ава (3:2)</span>
+    <img src="avatar.png" alt="Моя ава" onerror="this.remove()">
+  </div>
+  <div class="info">
+    <h2>Твой ник</h2>
+    <p>Пара слов о себе: чем занимаешься, что любишь, о чём твои миры.</p>
+  </div>
+  <button class="to-worlds" onclick="location.hash='worlds'">Вселенные →</button>
+</main>
+
+<section class="screen right" id="worlds">
+  <button class="back" onclick="location.hash=''">← Профиль</button>
+  <h1>Вселенные</h1>
+  <p class="sub">Выбери, куда отправиться</p>
+  <div class="grid" id="worldList"></div>
+</section>
+
+<section class="screen right" id="world">
+  <button class="back" onclick="location.hash='worlds'">← Вселенные</button>
+  <h1 id="worldName"></h1>
+  <p class="sub" id="worldText"></p>
+  <div class="grid" id="charList"></div>
+</section>
+
+<nav class="socials">
+  <!-- замени # на свои ссылки -->
+  <a class="btn" href="#" target="_blank" rel="noopener">Telegram</a>
+  <a class="btn" href="#" target="_blank" rel="noopener">TikTok</a>
+  <a class="btn" href="#" target="_blank" rel="noopener">YouTube</a>
+</nav>
+
+<script>
+// ===== ТВОИ ВСЕЛЕННЫЕ: меняй только этот блок =====
+// image — имя файла картинки рядом с index.html (можно оставить пустым)
+const worlds = [
+  { id:"first", name:"Вселенная 1", text:"Короткое описание мира.", image:"",
+    characters:[
+      { name:"Персонаж А", text:"Кто это и чем интересен.", image:"" },
+      { name:"Персонаж Б", text:"Кто это и чем интересен.", image:"" }
+    ]},
+  { id:"second", name:"Вселенная 2", text:"Короткое описание мира.", image:"",
+    characters:[
+      { name:"Персонаж В", text:"Кто это и чем интересен.", image:"" }
+    ]}
+];
+// ===================================================
+
+const $ = id => document.getElementById(id);
+
+function card(item, tag){
+  const el = document.createElement(tag);
+  el.className = "card";
+  const pic = document.createElement("div");
+  pic.className = "pic";
+  if (item.image) pic.style.backgroundImage = `url("${item.image}")`;
+  const title = document.createElement("h3");
+  title.textContent = item.name;
+  const text = document.createElement("p");
+  text.textContent = item.text;
+  el.append(pic, title, text);
+  return el;
+}
+
+worlds.forEach(w => {
+  const el = card(w, "button");
+  el.onclick = () => location.hash = "world/" + w.id;
+  $("worldList").append(el);
+});
+
+function show(){
+  const hash = location.hash.slice(1);
+  const world = worlds.find(w => "world/" + w.id === hash);
+  const current = world ? 2 : hash === "worlds" ? 1 : 0;
+
+  if (world){
+    $("worldName").textContent = world.name;
+    $("worldText").textContent = world.text;
+    $("charList").replaceChildren(...world.characters.map(c => card(c, "article")));
+    $("world").scrollTop = 0;
+  }
+
+  ["home","worlds","world"].forEach((id, i) => {
+    $(id).classList.toggle("left", i < current);
+    $(id).classList.toggle("right", i > current);
+  });
+}
+
+addEventListener("hashchange", show);
+show();
+</script>
+</body>
+</html>
